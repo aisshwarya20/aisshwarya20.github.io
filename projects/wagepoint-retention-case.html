@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer retention strategy for Wagepoint · Aisshwarya Tiwari</title>
+<meta name="description" content="Interview case study: segmenting 76 customer reviews of a payroll software company to find who is least satisfied, then turning that into retention strategies, KPIs and targets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="band">
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Aisshwarya Tiwari</a>
+  <nav><a href="../#projects">Projects</a><a href="../#skills">Skills</a><a href="https://github.com/aisshwarya20">GitHub</a><a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></nav>
+</div></header>
+<div class="wrap"><section class="hero single">
+  <p class="eyebrow">Project 06 · Interview case study · customer retention</p>
+  <h1>Customer retention strategy for Wagepoint</h1>
+  <p class="lead">A take-home interview task: segment customer reviews of a payroll software company to find who is least satisfied, then turn that into retention strategies, KPIs and targets.</p>
+  <p class="links"><a class="btn primary" href="#plan">See the retention plan</a><a class="btn" href="#how">How I built it</a></p>
+  <p class="note">An interview case study I prepared in September 2024, not client work. The analysis and recommendations are mine. It is based on customer reviews, and no internal Wagepoint data is shown. Not affiliated with or endorsed by Wagepoint.</p>
+</section></div>
+
+</div>
+<main class="wrap">
+
+<section class="intro">
+  <h2>Why I built this</h2>
+  <p>I prepared this deck as a take-home task for an interview with Wagepoint, a Canadian payroll software company for small businesses. The brief was about rising subscription cancellations, so I approached it the way I approach retention work: find which customers are least happy, work out why, and give the team something it can measure.</p>
+</section>
+
+<section>
+  <h2>The business problem</h2>
+  <p>More customers were cancelling their subscriptions, and customers described feeling disengaged and not getting enough value. High churn means spending more on acquisition just to replace lost customers, and unhappy customers bring negative word of mouth.</p>
+  <div class="kpis">
+    <div><b>76</b><span>customer reviews analysed, 31% of all 242</span></div>
+    <div><b>9</b><span>fields recorded per review</span></div>
+    <div><b>80%</b><span>of ratings of 0 to 3 came from clients in their first 2 years</span></div>
+    <div><b>5 of 5</b><span>ratings of 0 or 1 came from monthly users</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><b>Newer clients give most of the lowest scores.</b> 20 of the 25 satisfaction ratings of 0 to 3 came from clients who had been with Wagepoint for up to 2 years (0 to 5 months, 6 to 10 months, or 1 to 2 years). Clients of 2+ years rate it higher, so onboarding and early engagement need the most work.</li>
+    <li><b>Monthly users are the least satisfied.</b> All 5 ratings of 0 or 1 came from monthly users, who rate the platform lower than daily or weekly users. That suggests they feel disengaged, and that more engagement or other pricing options could raise the value they see.</li>
+    <li><b>Smaller companies score lower across the board.</b> Companies with fewer employees gave lower ratings for ease of use, customer satisfaction, value for money and likelihood to recommend, which points to a need for more hands-on support.</li>
+    <li><b>Three complaints come up most.</b> Reviewers asked for a dedicated call agent and a better interface, and called the service expensive.</li>
+  </ul>
+  <p><b>Recommendation:</b> focus retention effort on clients in their first two years and on monthly users, starting with onboarding check-ins at 30, 60 and 90 days, and track each segment with its own KPI.</p>
+</section>
+
+<section>
+  <h2>Chart</h2>
+  <figure><img src="../assets/img/wp_low_ratings.png" alt="Stacked bars: 20 of 25 ratings of 0 to 3 came from clients with up to 2 years, and all 5 ratings of 0 or 1 came from monthly users" loading="lazy"><figcaption>Where the lowest satisfaction ratings came from. Redrawn from the figures in my deck.</figcaption></figure>
+</section>
+
+<section id="plan">
+  <h2>The retention plan</h2>
+  <p>Each finding became one strategy, two KPIs with a review cadence, and a target. The overall goal: a 5 to 8% decrease in total churn within 8 to 12 months.</p>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Segment</th><th>Strategy</th><th>KPIs to track</th><th>Target</th></tr>
+    <tr><td>Smaller companies</td><td>Personalised onboarding and proactive support, such as 1:1 training on the features they need</td><td>CSAT (monthly), NPS (quarterly)</td><td>CSAT up 15 to 20% in 12 months</td></tr>
+    <tr><td>New clients (0 to 2 years)</td><td>Milestone check-ins: review payroll setup at 30 days, introduce advanced features at 60, maximise efficiency at 90. Follow up on clients who rate low in feedback.</td><td>Customer retention rate (monthly), onboarding satisfaction score (after each session)</td><td>Higher onboarding satisfaction, through feedback during and after onboarding</td></tr>
+    <tr><td>Monthly users</td><td>Monthly check-in emails on features that suit less frequent users, such as reminders before payroll dates, plus alternative pricing options</td><td>User engagement rate (monthly), CSAT for monthly users (quarterly)</td><td>CSAT up 15 to 20% in 12 months</td></tr>
+    <tr><td>Top complaints</td><td>Pilot an optional call agent with the most vocal clients, let clients beta-test the new interface, offer flexible pricing</td><td>Support tickets on these issues (monthly), UI satisfaction score (after each UI update)</td><td>Fewer support tickets on these complaints</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How I built it, step by step</h2>
+  <ol class="findings">
+    <li><b>Framed the question.</b> I restated the brief as three questions: which customers are least satisfied, why, and what would keep them?</li>
+    <li><b>Took a sample.</b> I worked with 76 of the 242 customer reviews, over 30%, which is enough to compare segments.</li>
+    <li><b>Recorded nine fields per review.</b> Industry, number of employees, time with Wagepoint, how often they use it, ease of use, customer satisfaction, value for money, overall rating and likelihood to recommend.</li>
+    <li><b>Segmented and compared.</b> I compared ratings across company size, time with Wagepoint and frequency of use, and counted where the lowest scores fell.</li>
+    <li><b>Read the complaints.</b> I grouped the cons in the reviews into themes and kept the three that came up most.</li>
+    <li><b>Turned each finding into a plan.</b> One segment, one strategy, two KPIs with a cadence and one target, so every recommendation can be checked later.</li>
+    <li><b>Named the next data to add.</b> Reviews only show customers who chose to write one, so I proposed adding CRM journey data, feedback systems and product usage analytics, to link satisfaction to actual cancellations.</li>
+  </ol>
+  <p>Skills used: customer segmentation, review analysis, KPI design and success metrics. Delivered as a 7-slide deck with speaker notes.</p>
+</section>
+
+<a class="back" href="../#projects">← All projects</a>
+<svg class="spark" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" points="0,20 60,18 120,19 180,15 240,16 300,12 360,14 420,10 480,12 540,8 600,11 660,7 720,9 780,6 840,8 900,4 960,6 1000,3"/></svg>
+</main>
+<footer><div class="wrap"><span>Aisshwarya Tiwari · <a href="https://github.com/aisshwarya20">GitHub</a> · <a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></span><span class="quip">Built with SQL, Python and a healthy distrust of averages.</span></div></footer>
+</body>
+</html>
