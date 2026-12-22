@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription KPI dashboard in Power BI · Aisshwarya (Ash) Tiwari</title>
+<meta name="description" content="Power BI subscription KPI dashboard: star schema, Power Query and DAX measures.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Aisshwarya (Ash) Tiwari</a>
+  <nav><a href="../#projects">Projects</a><a href="../#skills">Skills</a><a href="https://github.com/aisshwarya20">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" style="padding-bottom:10px">
+  <h1>Subscription KPI dashboard in Power BI</h1>
+  <p class="lead">A four-page dashboard for a subscription app: recurring revenue, acquisition funnel, engagement and cohort retention.</p>
+  <p class="links"><a class="btn primary" href="https://github.com/aisshwarya20/powerbi-subscription-kpi-dashboard">View the build kit</a><a class="btn" href="https://github.com/aisshwarya20/powerbi-subscription-kpi-dashboard/blob/main/dax/measures.dax">DAX measures</a><a class="btn" href="https://github.com/aisshwarya20/powerbi-subscription-kpi-dashboard/blob/main/WALKTHROUGH.md">Step-by-step walkthrough</a></p>
+  <p class="note">Synthetic data for a fictional fitness app (9,000 trial sign-ups, January 2024 to June 2025). The page images below are <b>layout previews drawn in Python from the same data</b>, not Power BI screenshots.</p>
+</section>
+
+<section>
+  <h2>What the dashboard shows (June 2025)</h2>
+  <div class="kpis">
+    <div><b>1,533</b><span>active subscribers (net +111)</span></div>
+    <div><b>$24,323</b><span>MRR (CAD), +7.7% on May</span></div>
+    <div><b>4.36%</b><span>monthly churn rate</span></div>
+    <div><b>22.8%</b><span>trial-to-paid rate</span></div>
+  </div>
+  <ul class="findings">
+    <li><b>Activation is the biggest lever.</b> Trial users with 3+ workouts in their first week become paying subscribers at 54.2%, against 10.6% for everyone else.</li>
+    <li><b>The biggest channel converts worst.</b> Paid Social brings the most sign-ups but converts at 19.3%, against 27.6% for referrals.</li>
+    <li><b>Usage is deepening.</b> Stickiness (weekly ÷ monthly active users) rose from 37% to 65% over 18 months.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pages</h2>
+  <figure><img src="../assets/img/pbi_page1_overview.png" alt="Executive overview page preview" loading="lazy"><figcaption>Executive overview: subscriber, MRR, ARPU and churn cards with MRR and subscriber trends. Layout preview.</figcaption></figure>
+  <figure><img src="../assets/img/pbi_page2_acquisition.png" alt="Acquisition and activation page preview" loading="lazy"><figcaption>Acquisition and activation: onboarding funnel by sign-up date and conversion by channel. Layout preview.</figcaption></figure>
+  <figure><img src="../assets/img/pbi_page3_engagement.png" alt="Engagement page preview" loading="lazy"><figcaption>Engagement: weekly and monthly active users and stickiness. Layout preview.</figcaption></figure>
+  <figure><img src="../assets/img/pbi_page4_retention.png" alt="Retention page preview" loading="lazy"><figcaption>Retention: cohort retention matrix and monthly churn trend. Layout preview.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Model and DAX</h2>
+  <p>A star schema with three fact tables at different grains (monthly subscription snapshots, weekly activity, funnel events) and shared date, customer, plan and funnel-step dimensions. 29 DAX measures, including:</p>
+  <table>
+    <tr><th>Technique</th><th>Used for</th></tr>
+    <tr><td>Semi-additive snapshots</td><td>Active subscribers and MRR at the end of the selected period</td></tr>
+    <tr><td>AVERAGEX over months and weeks</td><td>Monthly churn rate, weekly active users</td></tr>
+    <tr><td>DATEADD time intelligence</td><td>MRR month over month</td></tr>
+    <tr><td>USERELATIONSHIP on an inactive relationship</td><td>Funnel read by sign-up date</td></tr>
+    <tr><td>INTERSECT and EXCEPT</td><td>Conversion of activated vs non-activated users</td></tr>
+    <tr><td>Disconnected table with SELECTEDVALUE</td><td>Cohort retention matrix</td></tr>
+  </table>
+  <p>Every KPI was also recalculated independently in pandas, so the finished report can be checked number by number.</p>
+</section>
+
+<a class="back" href="../#projects">← All projects</a>
+</main>
+<footer><div class="wrap">Aisshwarya (Ash) Tiwari · <a href="https://github.com/aisshwarya20">github.com/aisshwarya20</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+:root {
+  --text: #191919;
+  --muted: #5f6368;
+  --line: #e3e5e8;
+  --bg: #ffffff;
+  --panel: #f6f7f9;
+  --accent: #257de0;
+  --accent-dark: #1a5fb0;
+  --radius: 10px;
+  --max: 980px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+header.site .brand { font-weight: 650; color: var(--text); }
+header.site nav a { margin-left: 22px; color: var(--muted); font-size: 0.95rem; }
+header.site nav a:hover { color: var(--text); }
+
+.hero { padding: 64px 0 40px; }
+.hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+.hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; margin: 0 0 22px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pills li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; color: var(--muted); }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent-dark); font-weight: 550; font-size: 0.95rem; margin: 6px 8px 0 0; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(0.95); }
+
+section { padding: 28px 0; }
+h2 { font-size: 1.5rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--panel); }
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { margin: 0 0 6px; }
+.card p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+.card .tags { font-size: 0.8rem; color: var(--muted); margin-top: auto; }
+.card a.stretch { color: inherit; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.skills div { background: var(--panel); border-radius: var(--radius); padding: 14px 16px; }
+.skills h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.skills p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.note { background: #fff8e6; border: 1px solid #f2dca0; border-radius: var(--radius); padding: 12px 16px; font-size: 0.92rem; color: #5a4a14; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
+.kpis div { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.kpis b { display: block; font-size: 1.45rem; letter-spacing: -0.01em; }
+.kpis span { color: var(--muted); font-size: 0.85rem; }
+figure { margin: 18px 0 26px; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); }
+figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 10px 0 20px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+ul.findings li { margin-bottom: 8px; }
+.links { margin: 8px 0 4px; }
+.back { display: inline-block; margin-top: 28px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  header.site nav a { margin-left: 14px; }
+}
