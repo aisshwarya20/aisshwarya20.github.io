@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon roster analytics in SQL · Aisshwarya Tiwari</title>
+<meta name="description" content="SQL analysis of 1,025 Pokémon from open PokéAPI data: category mix, power creep, outliers, type matchups and label quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="band">
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Aisshwarya Tiwari</a>
+  <nav><a href="../#projects">Projects</a><a href="../#skills">Skills</a><a href="https://github.com/aisshwarya20">GitHub</a><a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></nav>
+</div></header>
+<div class="wrap"><section class="hero single">
+  <p class="eyebrow">Project 05 · SQL · catalogue analytics</p>
+  <h1>Pokémon roster analytics in SQL</h1>
+  <p class="lead">Treat 1,025 Pokémon as a product catalogue: which categories did each release favour, did newer releases get stronger, and can the source's own labels be trusted?</p>
+  <p class="links"><a class="btn primary" href="https://github.com/aisshwarya20/sql-pokemon-roster-analysis">View the code</a><a class="btn" href="https://github.com/aisshwarya20/sql-pokemon-roster-analysis/blob/main/WALKTHROUGH.md">Step-by-step walkthrough</a></p>
+  <p class="note">Real public data from PokéAPI (BSD licence), pinned to one version. Names and numbers only, no artwork. An independent project with no affiliation with Nintendo, Game Freak or The Pokémon Company.</p>
+</section></div>
+
+</div>
+<main class="wrap">
+
+<section class="intro">
+  <h2>Why I built this</h2>
+  <p>I wanted a dataset almost everyone recognises, so the SQL itself is the thing to look at. Pokémon data is public, relational and messy in realistic ways: alternate forms, self-referencing evolution chains, a damage chart that multiplies across two types, and labels that don't always mean what they seem. I framed every question the way I would for a product catalogue at work.</p>
+</section>
+
+<section>
+  <h2>The business problem</h2>
+  <p>A strategy-guide team wants data-backed answers: which types each generation over- or under-supplied, whether stat totals have crept up, who stands out in their peer group, and which type combinations are safest to build a team around.</p>
+  <div class="kpis">
+    <div><b>10</b><span>SQL analyses</span></div>
+    <div><b>1,025</b><span>species, one row each</span></div>
+    <div><b>33.6%</b><span>of the elite tier labelled "regular" in the source</span></div>
+    <div><b>53.0%</b><span>of the roster hit super-effectively by Ground + Ice</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><b>Power creep comes from one segment.</b> The median stat total of fully evolved, non-legendary pokemon was 465 to 502 for Gens I to VIII and 520 in Gen IX. Without Gen IX's 22 final forms at 570+, its median is 495, in line with the rest.</li>
+    <li><b>A third of the elite aren't labelled legendary.</b> 41 of the 122 pokemon with a stat total of 570+ are flagged "regular": pseudo-legendaries, Slaking, Ultra Beasts and Paradox pokémon. Segmenting on the flag alone would skew any comparison.</li>
+    <li><b>Steel is the safest defensive type.</b> It is in all 6 of the safest type combinations; Steel / Fairy has 2 weaknesses against 9 resistances and 2 immunities. Ice is in 5 of the 7 riskiest.</li>
+    <li><b>Generations had themes.</b> Poison ran at 2.7 times its usual share in Gen I and Fairy at 2.9 times in Gen VI. Magikarp to Gyarados is still the biggest glow-up in the data: +340 stat points.</li>
+  </ul>
+  <p><b>Recommendation:</b> segment by stat total rather than the legendary flag, and report generation medians with and without the 570+ segment, so a change in mix isn't mistaken for a trend.</p>
+</section>
+
+<section>
+  <h2>Charts</h2>
+  <figure><img src="../assets/img/pk_stat_total_by_generation.png" alt="Median stat total by generation with the middle 50% shaded" loading="lazy"><figcaption>Median stat total of fully evolved, non-legendary pokemon by generation. The Gen IX jump is a change in mix.</figcaption></figure>
+  <figure><img src="../assets/img/pk_legendary_premium.png" alt="Average stat total by segment" loading="lazy"><figcaption>41 "regular" final forms average 584, close to legendaries at 594.</figcaption></figure>
+  <figure><img src="../assets/img/pk_type_mix_heatmap.png" alt="Type representation index by generation heatmap" loading="lazy"><figcaption>Representation index by generation: 100 is a type's usual share, orange is above it, blue below.</figcaption></figure>
+  <figure><img src="../assets/img/pk_offensive_coverage.png" alt="Top 10 pairs of attacking types by roster coverage" loading="lazy"><figcaption>Best pairs of attacking types, scored against all 1,025 real pokemon.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Approach</h2>
+  <table>
+    <tr><th>Analysis</th><th>SQL technique</th></tr>
+    <tr><td>Category mix by generation</td><td>Windowed SUM() OVER, representation index, pivot with conditional aggregation</td></tr>
+    <tr><td>Stat distribution and power creep</td><td>Nearest-rank percentiles with ROW_NUMBER() and COUNT() OVER, LAG()</td></tr>
+    <tr><td>Outliers within a peer group</td><td>z-scores from windowed averages, RANK() in both directions</td></tr>
+    <tr><td>Best pick per type</td><td>Unpivot with UNION ALL, ROW_NUMBER() with tie-breaks</td></tr>
+    <tr><td>Defensive type combinations</td><td>CROSS JOIN, LEFT JOIN with COALESCE, conditional SUMs</td></tr>
+    <tr><td>Two-type attacking coverage</td><td>Self-join for unique pairs, MAX(CASE) per pokemon</td></tr>
+    <tr><td>Evolution stat gains</td><td>Recursive CTE for evolution stage, self-join to the parent</td></tr>
+    <tr><td>Legendary premium and label quality</td><td>CASE segmentation, windowed share of total</td></tr>
+  </table>
+  <p>Stack: SQLite, Python standard library for the loader (with six data-quality checks) and the query runner, Matplotlib for charts. Every number above was rechecked in pandas.</p>
+</section>
+
+<a class="back" href="../#projects">← All projects</a>
+<svg class="spark" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" points="0,20 60,18 120,19 180,15 240,16 300,12 360,14 420,10 480,12 540,8 600,11 660,7 720,9 780,6 840,8 900,4 960,6 1000,3"/></svg>
+</main>
+<footer><div class="wrap"><span>Aisshwarya Tiwari · <a href="https://github.com/aisshwarya20">GitHub</a> · <a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></span><span class="quip">Built with SQL, Python and a healthy distrust of averages.</span></div></footer>
+</body>
+</html>
