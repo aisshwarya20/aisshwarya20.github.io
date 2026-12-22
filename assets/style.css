@@ -34,7 +34,12 @@ body {
     linear-gradient(rgba(20, 32, 51, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(20, 32, 51, 0.035) 1px, transparent 1px);
   background-size: 28px 28px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+body > footer { margin-top: auto; }
+body > main { flex: 1 0 auto; width: 100%; margin-bottom: 40px; }
 a { color: var(--accent-ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
