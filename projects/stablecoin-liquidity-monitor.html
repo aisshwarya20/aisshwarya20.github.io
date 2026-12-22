@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stablecoin and DeFi liquidity monitor · Aisshwarya Tiwari</title>
+<meta name="description" content="On-chain stablecoin monitor: supply, chain mix, usage and stress events for eight dollar stablecoins, with Dune SQL and Tableau.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Aisshwarya Tiwari</a>
+  <nav><a href="../#projects">Projects</a><a href="../#skills">Skills</a><a href="https://github.com/aisshwarya20">GitHub</a><a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" style="padding-bottom:10px">
+  <h1>Stablecoin and DeFi liquidity monitor</h1>
+  <p class="lead">How much dollar liquidity is on-chain, where does it live, where is it actually used, and how does it behave under stress?</p>
+  <p class="links"><a class="btn primary" href="https://github.com/aisshwarya20/stablecoin-defi-liquidity-monitor">View the code</a><a class="btn" href="https://github.com/aisshwarya20/stablecoin-defi-liquidity-monitor/blob/main/WALKTHROUGH.md">Step-by-step walkthrough</a></p>
+  <p class="note">Real public on-chain data: daily Coin Metrics Community data for eight dollar stablecoins, January 2020 to May 23, 2026. Charts on this page are Python previews of the Tableau dashboard.</p>
+</section>
+
+<section>
+  <h2>The business problem</h2>
+  <p>Stablecoins are the cash layer of crypto: they fund exchange trading, settle DeFi trades and move payments across borders. A research desk needs to know each week whether new dollar liquidity is arriving, which chains hold it and use it, and how safe the peg is.</p>
+  <div class="kpis">
+    <div><b>$278.9B</b><span>supply of 8 stablecoins on May 23, 2026</span></div>
+    <div><b>+23.2%</b><span>growth in 12 months</span></div>
+    <div><b>3.6×</b><span>more USDT transfers on Tron than Ethereum</span></div>
+    <div><b>−26.7%</b><span>USDC supply in 7 weeks after SVB failed</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><b>Growth stalled after October 2025.</b> Supply added $51.6B in the five months to October 31, 2025, then $1.0B in the seven months after, as USDT grew $7.2B while USDe lost $5.1B and USDC $1.0B.</li>
+    <li><b>Ethereum holds more USDT, but Tron does the payments.</b> Ethereum holds $97.1B against Tron's $89.4B, yet Tron carried 3.6 times the USDT transfers over the last 30 days, from 4.4 times the active addresses.</li>
+    <li><b>USDC is spreading beyond Ethereum.</b> Chains outside Ethereum, Tron and Avalanche held 9.3% of USDC in May 2022, peaked at 34.8% in October 2025 and hold 26.7% now.</li>
+    <li><b>A depeg is a supply event, not only a price event.</b> USDC's price was back near $1 within days of the SVB failure, but its supply didn't pass the pre-SVB $47.5B until January 2025.</li>
+    <li><b>Regulation can switch a stablecoin off.</b> BUSD fell from $16.1B to $1.0B in the ten months after Paxos was ordered to stop minting.</li>
+  </ul>
+  <p><b>Takeaway:</b> track net issuance by coin, and supply and usage by chain, because the totals hide rotations between coins and chains.</p>
+</section>
+
+<section>
+  <h2>Charts</h2>
+  <figure><img src="../assets/img/sc_01_total_supply.png" alt="Stacked area of stablecoin supply by coin, 2020 to 2026" loading="lazy"><figcaption>Supply of eight dollar stablecoins, with key market events.</figcaption></figure>
+  <figure><img src="../assets/img/sc_06_monthly_net_issuance.png" alt="Monthly net issuance bars, last 24 months" loading="lazy"><figcaption>Net new supply per month: growth stalled after October 2025.</figcaption></figure>
+  <figure><img src="../assets/img/sc_02_usdt_eth_vs_tron.png" alt="USDT supply on Ethereum and Tron" loading="lazy"><figcaption>USDT supply on Ethereum and Tron.</figcaption></figure>
+  <figure><img src="../assets/img/sc_03_usdt_transfers.png" alt="Average daily USDT transfers on Ethereum and Tron" loading="lazy"><figcaption>Where USDT is used: average daily transfers, last 30 days.</figcaption></figure>
+  <figure><img src="../assets/img/sc_04_usdc_chain_mix.png" alt="Share of USDC supply by chain" loading="lazy"><figcaption>Share of USDC supply by chain.</figcaption></figure>
+  <figure><img src="../assets/img/sc_05_usdc_svb.png" alt="USDC price and supply around the SVB failure" loading="lazy"><figcaption>USDC price and supply around the Silicon Valley Bank failure, 2023.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Approach</h2>
+  <table>
+    <tr><th>Part</th><th>Technique</th></tr>
+    <tr><td>Mints, burns and net issuance on Ethereum</td><td>Dune SQL: zero-address transfers, decoded Tether Issue/Redeem events, running totals</td></tr>
+    <tr><td>Multichain transfer activity and whale share</td><td>Dune SQL: partition pruning, spam filtering by price, SUM() OVER (PARTITION BY)</td></tr>
+    <tr><td>Exchange flows and DEX stablecoin share</td><td>Dune SQL on cex.flows and dex.trades, RANK() and cumulative share</td></tr>
+    <tr><td>Daily dataset of 8 coins across chains</td><td>Python (pandas): tidy long tables, residual "other chains", data-quality checks</td></tr>
+    <tr><td>Dashboard</td><td>Tableau Public: level-of-detail KPIs, table calculations, peg heatmap, phone layout</td></tr>
+  </table>
+  <p>Stack: DuneSQL (Trino), Python (pandas, Matplotlib), Tableau Public. Data: Coin Metrics Community (CC BY-NC 4.0).</p>
+</section>
+
+<a class="back" href="../#projects">← All projects</a>
+</main>
+<footer><div class="wrap">Aisshwarya Tiwari · <a href="https://github.com/aisshwarya20">GitHub</a> · <a href="https://www.linkedin.com/in/aisshwarya-tiwari/">LinkedIn</a></div></footer>
+</body>
+</html>
