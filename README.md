@@ -1,6 +1,6 @@
 # aisshwarya20.github.io
 
-Source of my data analytics portfolio site, served by GitHub Pages at https://aisshwarya20.github.io
+Source of the data analytics portfolio site of Aisshwarya Tiwari, served by GitHub Pages at https://aisshwarya20.github.io
 
 Plain HTML and CSS, no build step. Each project page links to its repository:
 
