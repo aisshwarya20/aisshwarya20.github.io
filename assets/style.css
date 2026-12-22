@@ -66,7 +66,7 @@ header.site nav a { margin-left: 22px; color: var(--on-navy-muted); font-size: 0
 header.site nav a:hover { color: #fff; text-decoration: none; }
 
 .hero { padding: 56px 0 48px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; }
-.hero.single { grid-template-columns: 1fr; padding: 44px 0 36px; }
+.hero.single { display: block; padding: 44px 0 36px; }
 .hero h1 { font-size: 2.55rem; line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.025em; color: #fff; }
 .hero .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 10px; }
 .hero p.lead { font-size: 1.12rem; color: var(--on-navy-muted); max-width: 680px; margin: 0 0 22px; }
